@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaelen | Digital Creator Portfolio</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons (Alternative to Lucide for Vanilla JS) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* Base & Smooth Scrolling */
+        html { scroll-behavior: smooth; }
+        
+        body {
+            background-color: #030303;
+            color: #e5e5e5;
+            font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        }
+
+        ::selection {
+            background-color: rgba(0, 240, 255, 0.3);
+        }
+
+        /* Custom Gradients & Glassmorphism */
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-accent {
+            background: linear-gradient(135deg, #00f0ff 0%, #0057ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.15);
+            border-color: rgba(0, 240, 255, 0.3);
+        }
+
+        /* Vanilla JS Animation Classes */
+        .fade-in-element {
+            transition-property: opacity, transform;
+            transition-duration: 1000ms;
+            transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            will-change: transform, opacity;
+            opacity: 0;
+        }
+        
+        .fade-up { transform: translateY(3rem); }
+        .fade-down { transform: translateY(-3rem); }
+        .fade-left { transform: translateX(3rem); }
+        .fade-right { transform: translateX(-3rem); }
+        
+        .fade-in-element.is-visible {
+            opacity: 1;
+            transform: translate(0) scale(1);
+        }
+
+        /* Hide scrollbar for cleaner look if desired */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #030303; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+    </style>
+</head>
+<body class="min-h-screen overflow-x-hidden relative">
+
+    <!-- Interactive Cursor Spotlight -->
+    <div id="spotlight" class="fixed inset-0 pointer-events-none z-0 transition-opacity duration-300 hidden md:block"
+         style="background: radial-gradient(800px circle at 0px 0px, rgba(0, 240, 255, 0.04), transparent 40%)">
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-6 bg-transparent">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold tracking-tighter text-white flex items-center gap-2">
+                <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-[#00f0ff] to-[#0057ff]"></div>
+                Kaelen.
+            </a>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-neutral-400">
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#work" class="hover:text-white transition-colors">Work</a>
+                <a href="#testimonials" class="hover:text-white transition-colors">Testimonials</a>
+            </div>
+            <a href="#contact" class="hidden md:inline-flex items-center justify-center px-5 py-2 text-sm font-medium text-white transition-all rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20">
+                Let's Talk
+            </a>
+        </div>
+    </nav>
+
+    <main class="relative z-10">
+        
+        <!-- Hero Section -->
+        <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+            <!-- Ambient Background Glow -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] bg-[#0057ff] rounded-full blur-[150px] opacity-[0.07] pointer-events-none"></div>
+            
+            <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10 w-full">
+                <div class="fade-in-element fade-up inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8" style="transition-delay: 100ms;">
+                    <span class="w-2 h-2 rounded-full bg-[#00f0ff] animate-pulse"></span>
+                    <span class="text-xs font-medium tracking-wide uppercase text-neutral-300">Available for freelance</span>
+                </div>
+                
+                <h1 class="fade-in-element fade-up text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter leading-[1.1] mb-6" style="transition-delay: 200ms;">
+                    Designing the <br class="hidden md:block" />
+                    <span class="text-gradient">future of</span> <span class="text-gradient-accent italic pr-4">digital.</span>
+                </h1>
+
+                <p class="fade-in-element fade-up text-lg md:text-xl text-neutral-400 max-w-2xl mb-10 leading-relaxed" style="transition-delay: 300ms;">
+                    I'm an independent creative developer & experience designer crafting immersive, high-end digital products for forward-thinking brands and startups.
+                </p>
+
+                <div class="fade-in-element fade-up flex flex-wrap items-center gap-4" style="transition-delay: 400ms;">
+                    <a href="#work" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-neutral-200 transition-colors group">
+                        View Selected Work
+                        <i class="ph ph-arrow-right text-lg group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="#about" class="inline-flex items-center gap-2 px-8 py-4 rounded-full glass-panel hover:bg-white/10 transition-colors font-medium">
+                        Our Process
+                    </a>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+                <span class="text-xs uppercase tracking-widest">Scroll</span>
+                <div class="w-[1px] h-12 bg-gradient-to-b from-white to-transparent"></div>
+            </div>
+        </section>
+
+        <!-- Featured Projects Section -->
+        <section id="work" class="py-32 relative">
+            <div class="max-w-7xl mx-auto px-6 md:px-12">
+                <h2 class="fade-in-element fade-up text-3xl md:text-5xl font-bold tracking-tight mb-16 flex items-center gap-4">
+                    Selected Work <span class="text-neutral-700 font-light hidden md:inline">— 2024</span>
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 auto-rows-[400px]">
+                    
+                    <!-- Project 1 -->
+                    <div class="fade-in-element fade-up col-span-1 md:col-span-2 row-span-2 group relative rounded-3xl overflow-hidden glass-panel glow-hover transition-all duration-500" style="transition-delay: 0ms;">
+                        <div class="absolute inset-0 bg-neutral-900">
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2400&auto=format&fit=crop" alt="Lumina OS" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-in-out"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        </div>
+                        <div class="absolute inset-0 p-8 md:p-12 flex flex-col justify-end z-10">
+                            <p class="text-[#00f0ff] text-sm font-medium mb-2 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-out">UI/UX Design & Motion</p>
+                            <div class="flex justify-between items-end">
+                                <h3 class="text-3xl md:text-4xl font-bold text-white group-hover:-translate-y-2 transition-transform duration-500 ease-out">Lumina OS</h3>
+                                <div class="w-12 h-12 rounded-full glass-panel flex items-center justify-center opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 delay-100">
+                                    <i class="ph ph-arrow-right text-white text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="fade-in-element fade-up col-span-1 md:col-span-1 row-span-1 group relative rounded-3xl overflow-hidden glass-panel glow-hover transition-all duration-500" style="transition-delay: 100ms;">
+                        <div class="absolute inset-0 bg-neutral-900">
+                            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2400&auto=format&fit=crop" alt="Nexus Finance" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-in-out"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        </div>
+                        <div class="absolute inset-0 p-8 flex flex-col justify-end z-10">
+                            <p class="text-[#00f0ff] text-sm font-medium mb-2 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-out">Web Application</p>
+                            <div class="flex justify-between items-end">
+                                <h3 class="text-2xl md:text-3xl font-bold text-white group-hover:-translate-y-2 transition-transform duration-500 ease-out">Nexus Finance</h3>
+                                <div class="w-10 h-10 rounded-full glass-panel flex items-center justify-center opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 delay-100">
+                                    <i class="ph ph-arrow-right text-white text-lg"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="fade-in-element fade-up col-span-1 md:col-span-1 row-span-1 group relative rounded-3xl overflow-hidden glass-panel glow-hover transition-all duration-500" style="transition-delay: 200ms;">
+                        <div class="absolute inset-0 bg-neutral-900">
+                            <img src="https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=2400&auto=format&fit=crop" alt="Aether Concept" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-in-out"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        </div>
+                        <div class="absolute inset-0 p-8 flex flex-col justify-end z-10">
+                            <p class="text-[#00f0ff] text-sm font-medium mb-2 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-out">3D Interaction</p>
+                            <div class="flex justify-between items-end">
+                                <h3 class="text-2xl md:text-3xl font-bold text-white group-hover:-translate-y-2 transition-transform duration-500 ease-out">Aether Concept</h3>
+                                <div class="w-10 h-10 rounded-full glass-panel flex items-center justify-center opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 delay-100">
+                                    <i class="ph ph-arrow-right text-white text-lg"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="fade-in-element fade-up col-span-1 md:col-span-2 row-span-1 group relative rounded-3xl overflow-hidden glass-panel glow-hover transition-all duration-500" style="transition-delay: 300ms;">
+                        <div class="absolute inset-0 bg-neutral-900">
+                            <img src="https://images.unsplash.com/photo-1604871000636-074fa5117945?q=80&w=2400&auto=format&fit=crop" alt="Onyx Architecture" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-in-out"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        </div>
+                        <div class="absolute inset-0 p-8 md:p-12 flex flex-col justify-end z-10">
+                            <p class="text-[#00f0ff] text-sm font-medium mb-2 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-out">Brand Identity</p>
+                            <div class="flex justify-between items-end">
+                                <h3 class="text-3xl md:text-4xl font-bold text-white group-hover:-translate-y-2 transition-transform duration-500 ease-out">Onyx Architecture</h3>
+                                <div class="w-12 h-12 rounded-full glass-panel flex items-center justify-center opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 delay-100">
+                                    <i class="ph ph-arrow-right text-white text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in-element fade-up mt-16 text-center" style="transition-delay: 200ms;">
+                    <a href="#" class="inline-flex items-center gap-2 text-neutral-400 hover:text-white transition-colors border-b border-transparent hover:border-white pb-1">
+                        View complete archive <i class="ph ph-arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About & Skills Section -->
+        <section id="about" class="py-32 relative bg-[#050505] border-y border-white/5">
+           <div class="absolute right-0 top-0 w-[50vw] h-[50vw] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+          
+            <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-20">
+                <div>
+                    <h2 class="fade-in-element fade-up text-3xl md:text-5xl font-bold tracking-tight mb-8">
+                        Engineering elegance through code & design.
+                    </h2>
+                    
+                    <div class="fade-in-element fade-up" style="transition-delay: 100ms;">
+                        <p class="text-neutral-400 text-lg leading-relaxed mb-6">
+                            For over a decade, I've bridged the gap between aesthetic design and robust engineering. I believe that the best digital experiences feel almost magical—where the interface disappears and the interaction becomes purely intuitive.
+                        </p>
+                        <p class="text-neutral-400 text-lg leading-relaxed mb-10">
+                            Based in San Francisco, working globally. When I'm not pushing pixels or optimizing render cycles, you can find me exploring analog photography and brutalist architecture.
+                        </p>
+                    </div>
+                    
+                    <div class="fade-in-element fade-up flex gap-6" style="transition-delay: 200ms;">
+                        <div class="flex flex-col gap-2">
+                            <span class="text-4xl font-bold text-white">40+</span>
+                            <span class="text-sm text-neutral-500 uppercase tracking-wider">Projects Delivered</span>
+                        </div>
+                        <div class="w-[1px] h-16 bg-white/10"></div>
+                        <div class="flex flex-col gap-2">
+                            <span class="text-4xl font-bold text-white">12</span>
+                            <span class="text-sm text-neutral-500 uppercase tracking-wider">Industry Awards</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="fade-in-element fade-left glass-panel p-8 rounded-3xl relative z-10">
+                        <h3 class="text-xl font-bold mb-6 text-white">Core Arsenal</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-4 py-2 rounded-full text-sm bg-white/5 border border-white/10 text-neutral-300 hover:bg-white/10 hover:text-white transition-colors cursor-default">React & Next.js</span>
+                            <span class="px-4 py-2 rounded-full text-sm bg-white/5 border border-white/10 text-neutral-300 hover:bg-white/10 hover:text-white transition-colors cursor-default">Framer Motion</span>
+                            <span class="px-4 py-2 rounded-full text-sm bg-white/5 border border-white/10 text-neutral-300 hover:bg-white/10 hover:text-white transition-colors cursor-default">Three.js</span>
+                            <span class="px-4 py-2 rounded-full text-sm bg-white/5 border border-white/10 text-neutral-300 hover:bg-white/10 hover:text-white transition-colors cursor-default">WebGL</span>
+                            <span class="px-4 py-2 rounded-full text-sm bg-white/5 border border-white/10 text-neutral-300 hover:bg-white/10 hover:text-white transition-colors cursor-default">UI/UX Design</span>
+                            <span class="px-4 py-2 rounded-full text-sm bg-white/5 border border-white/10 text-neutral-300 hover:bg-white/10 hover:text-white transition-colors cursor-default">Figma</span>
+                            <span class="px-4 py-2 rounded-full text-sm bg-white/5 border border-white/10 text-neutral-300 hover:bg-white/10 hover:text-white transition-colors cursor-default">Tailwind CSS</span>
+                            <span class="px-4 py-2 rounded-full text-sm bg-white/5 border border-white/10 text-neutral-300 hover:bg-white/10 hover:text-white transition-colors cursor-default">Creative Coding</span>
+                        </div>
+                    </div>
+                    
+                    <div class="fade-in-element fade-up absolute -bottom-10 -right-10 w-2/3 hidden md:block" style="transition-delay: 200ms;">
+                        <div class="aspect-square rounded-3xl overflow-hidden glass-panel p-2">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1000&auto=format&fit=crop" alt="Abstract rendering" class="w-full h-full object-cover rounded-2xl grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-700"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="testimonials" class="py-32 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6 md:px-12">
+                <h2 class="fade-in-element fade-up text-center text-3xl md:text-5xl font-bold tracking-tight mb-20">
+                    Client Voices
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="fade-in-element fade-up glass-panel p-8 rounded-3xl h-full flex flex-col justify-between group hover:border-white/20 transition-colors" style="transition-delay: 0ms;">
+                        <div>
+                            <div class="flex gap-1 mb-6 text-[#00f0ff]">
+                                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                            </div>
+                            <p class="text-neutral-300 text-lg leading-relaxed mb-8 font-serif italic">"Kaelen didn't just build a website; he crafted a digital masterpiece that elevated our entire brand identity."</p>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-neutral-800 to-neutral-600"></div>
+                            <div>
+                                <h4 class="text-white font-medium">Elena R.</h4>
+                                <p class="text-sm text-neutral-500">CEO, Nexus</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="fade-in-element fade-up glass-panel p-8 rounded-3xl h-full flex flex-col justify-between group hover:border-white/20 transition-colors" style="transition-delay: 150ms;">
+                        <div>
+                            <div class="flex gap-1 mb-6 text-[#00f0ff]">
+                                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                            </div>
+                            <p class="text-neutral-300 text-lg leading-relaxed mb-8 font-serif italic">"The attention to detail in the micro-interactions and performance optimization is simply world-class."</p>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-neutral-800 to-neutral-600"></div>
+                            <div>
+                                <h4 class="text-white font-medium">Marcus T.</h4>
+                                <p class="text-sm text-neutral-500">Creative Director, Vora</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="fade-in-element fade-up glass-panel p-8 rounded-3xl h-full flex flex-col justify-between group hover:border-white/20 transition-colors" style="transition-delay: 300ms;">
+                        <div>
+                            <div class="flex gap-1 mb-6 text-[#00f0ff]">
+                                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                            </div>
+                            <p class="text-neutral-300 text-lg leading-relaxed mb-8 font-serif italic">"A rare hybrid of a visionary designer and a pragmatic engineer. Delivery was flawless and ahead of schedule."</p>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-neutral-800 to-neutral-600"></div>
+                            <div>
+                                <h4 class="text-white font-medium">Sarah J.</h4>
+                                <p class="text-sm text-neutral-500">Founder, Aether</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-32 relative bg-[#020202]">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+            
+            <div class="max-w-4xl mx-auto px-6 md:px-12 text-center">
+                <div class="fade-in-element fade-up">
+                    <h2 class="text-5xl md:text-7xl font-bold tracking-tighter mb-6">
+                        Let's create <br class="hidden md:block" />
+                        <span class="text-gradient">something iconic.</span>
+                    </h2>
+                    <p class="text-neutral-400 text-lg mb-12">
+                        Currently accepting new projects for Q3 2026. <br class="hidden md:block"/>
+                        Drop me a line to discuss your next big idea.
+                    </p>
+                </div>
+
+                <div class="fade-in-element fade-up" style="transition-delay: 200ms;">
+                    <form class="max-w-xl mx-auto text-left space-y-8 glass-panel p-8 md:p-12 rounded-3xl">
+                        <div class="relative">
+                            <input type="text" id="name" placeholder=" " class="block w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-[#00f0ff] transition-colors peer" required />
+                            <label for="name" class="absolute left-0 top-3 text-neutral-500 text-sm transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-[#00f0ff] peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-xs">Your Name</label>
+                        </div>
+                        <div class="relative">
+                            <input type="email" id="email" placeholder=" " class="block w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-[#00f0ff] transition-colors peer" required />
+                            <label for="email" class="absolute left-0 top-3 text-neutral-500 text-sm transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-[#00f0ff] peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-xs">Email Address</label>
+                        </div>
+                        <div class="relative">
+                            <textarea id="message" rows="4" placeholder=" " class="block w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-[#00f0ff] transition-colors peer resize-none" required></textarea>
+                            <label for="message" class="absolute left-0 top-3 text-neutral-500 text-sm transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-[#00f0ff] peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-xs">Tell me about your project</label>
+                        </div>
+                        <button type="submit" class="w-full py-4 rounded-xl bg-white text-black font-bold flex items-center justify-center gap-2 hover:bg-neutral-200 transition-colors">
+                            Send Message <i class="ph ph-caret-right text-lg"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5 bg-[#030303] relative z-10">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-4 h-4 rounded-full bg-gradient-to-tr from-[#00f0ff] to-[#0057ff]"></div>
+                <span class="font-bold tracking-tighter text-lg">Kaelen.</span>
+            </div>
+            
+            <p class="text-neutral-500 text-sm" id="copyright-year">
+                © <span id="year"></span> Kaelen Studio. All rights reserved.
+            </p>
+            
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-neutral-400 hover:text-white hover:border-[#00f0ff]/50 transition-all">
+                    <i class="ph ph-twitter-logo text-lg"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-neutral-400 hover:text-white hover:border-[#00f0ff]/50 transition-all">
+                    <i class="ph ph-github-logo text-lg"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-neutral-400 hover:text-white hover:border-[#00f0ff]/50 transition-all">
+                    <i class="ph ph-linkedin-logo text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        // Set dynamic year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Cursor Spotlight Effect
+        const spotlight = document.getElementById('spotlight');
+        window.addEventListener('mousemove', (e) => {
+            if (spotlight) {
+                // Creates a radial gradient exactly where the mouse is
+                spotlight.style.background = `radial-gradient(800px circle at ${e.clientX}px ${e.clientY}px, rgba(0, 240, 255, 0.04), transparent 40%)`;
+            }
+        });
+
+        // Navbar Scroll Blur Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-4', 'glass-panel', 'bg-[#030303]/80');
+                navbar.classList.remove('py-6', 'bg-transparent');
+            } else {
+                navbar.classList.remove('py-4', 'glass-panel', 'bg-[#030303]/80');
+                navbar.classList.add('py-6', 'bg-transparent');
+            }
+        });
+
+        // Intersection Observer for Reveal/Fade Animations
+        const fadeElements = document.querySelectorAll('.fade-in-element');
+        
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1 // Trigger when 10% of element is visible
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Add the class that triggers the CSS transition
+                    entry.target.classList.add('is-visible');
+                    // Unobserve after animating once
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
